@@ -143,6 +143,28 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   .g-row{grid-template-columns:76px minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* roadmap v2 */
+.shipped{margin-top:44px;border-radius:20px;padding:26px 28px;background:linear-gradient(135deg,rgba(246,168,255,.12),rgba(124,107,255,.12));border:1px solid var(--edge)}
+.shipped .tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--grad);color:#150c2e;margin-bottom:16px}
+.shipped ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.shipped li b,.rgroup li b{display:block;font-weight:650}
+.shipped li span,.rgroup li span{color:var(--mute);font-size:15px}
+.horizon{margin-top:44px}
+.hhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--edge)}
+.hhead .tag{font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px}
+.hhead p{color:var(--mute);font-size:15px}
+.horizon.now .tag{background:var(--grad);color:#150c2e}
+.horizon.next .tag{background:rgba(124,107,255,.28);color:#e0dbff}
+.horizon.mid .tag{background:rgba(124,107,255,.14);color:#cfc7ff}
+.horizon.later .tag{background:rgba(255,255,255,.07);color:var(--mute)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.rgroup{background:var(--panel);border:1px solid var(--edge);border-radius:18px;padding:22px}
+.rgroup h4{margin:0 0 12px;font-size:13px;font-weight:700;color:var(--v1);letter-spacing:.02em}
+.rgroup ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.horizon.later .rgroup{background:transparent}
+@media (max-width:960px){.shipped ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:640px){.shipped ul{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -200,7 +222,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
         <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M10 9l4 2-4 2z"/></svg></div>
         <h3>Smart playback</h3>
         <p>Direct play whenever your device can handle it, server transcoding only when it can’t.</p>
-        <ul><li>Skip intro and credits, auto-play next</li><li>Frame-rate matching on TVs</li><li>HDR and surround aware</li></ul>
+        <ul><li>Skip intro and credits, auto-play next</li><li>Frame-rate matching on TVs</li><li>IMDb, Rotten Tomatoes and TMDB scores on every title</li></ul>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div>
@@ -224,7 +246,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
         <h3>Built for TV</h3>
         <p>Designed for the remote first, with a phone layout that feels at home too.</p>
-        <ul><li>Google TV Continue Watching row</li><li>In-app updates with stable and beta channels</li><li>Plugin support for new sources</li></ul>
+        <ul><li>Google TV Continue Watching row</li><li>Set everything up from a browser, paired with a code</li><li>In-app updates with stable and beta channels</li></ul>
       </div>
     </div>
   </div>
@@ -235,7 +257,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <div>
       <h2>Live TV with a real guide</h2>
       <p class="lead">Add Xtream Codes or M3U playlists with XMLTV guides. Browse a full programme grid, jump back with catch-up, and set reminders for what’s on later.</p>
-      <div class="chips"><span>Full EPG grid</span><span>Catch-up</span><span>Favourites &amp; groups</span><span>Reminders</span><span>Guide time shift</span><span>Multiple playlists</span><span>Auto-updating</span></div>
+      <div class="chips"><span>Full EPG grid</span><span>Catch-up</span><span>Favourites &amp; groups</span><span>Reminders</span><span>Guide time shift</span><span>Multiple playlists</span><span>Auto-updating</span><span>Channel list in the player</span><span>Sleep timer</span><span>Custom User-Agent</span></div>
     </div>
     <div class="guide" aria-hidden="true">
       <div class="g-head"><span></span><span>19:00</span><span>19:30</span><span>20:00</span><span>20:30</span></div>
@@ -247,35 +269,12 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <section id="roadmap">
   <div class="wrap">
     <h2>Where Runic is going</h2>
-    <p class="lead">Runic is in active development, with new beta builds arriving regularly. Here’s what’s in progress and what’s planned.</p>
-    <div class="road">
-      <div class="stage now">
-        <span class="tag">In progress</span>
-        <ul>
-          <li><b>Richer title pages</b><span>IMDb, Rotten Tomatoes and TMDB scores, cast and crew, and full media info</span></li>
-          <li><b>Live TV player upgrades</b><span>Buffer control, auto-reconnect, stream info, recent channels and a sleep timer</span></li>
-          <li><b>Web configuration</b><span>Set Runic up from your browser, with now playing, history and viewing statistics</span></li>
-        </ul>
-      </div>
-      <div class="stage next">
-        <span class="tag">Next</span>
-        <ul>
-          <li><b>Version picker and filters</b><span>Choose 4K or 1080p and editions; browse by genre and decade</span></li>
-          <li><b>Configurable poster badges</b><span>Scores, 4K, HDR, Atmos, subtitles and editions on every card</span></li>
-          <li><b>Better subtitles and seeking</b><span>Subtitle styling and thumbnail previews while you scrub</span></li>
-          <li><b>Channel management</b><span>Rename, renumber and hide channels; parental controls</span></li>
-        </ul>
-      </div>
-      <div class="stage later">
-        <span class="tag">Later</span>
-        <ul>
-          <li><b>Jellyfin and Emby</b><span>Connect even more of your servers</span></li>
-          <li><b>Backup and restore</b><span>Move your setup to a new device in seconds</span></li>
-          <li><b>Voice search</b><span>Ask your TV to find and play a title</span></li>
-          <li><b>Themes and screensaver</b><span>Make Runic yours</span></li>
-        </ul>
-      </div>
-    </div>
+    <p class="lead">Runic ships new beta builds regularly and updates itself. Here’s what has just arrived, what’s being built now, and what’s planned after that.</p>
+    <div class="shipped"><span class="tag">Just shipped · 0.2.0 beta 2</span><ul><li><b>Web configuration</b><span>Set Runic up from any browser, with now playing, history and statistics</span></li><li><b>Richer title pages</b><span>IMDb, Rotten Tomatoes and TMDB scores, cast and crew, full media details</span></li><li><b>Live TV player</b><span>Channel list, track and aspect options, sleep timer, stream information, recent channels</span></li><li><b>Provider compatibility</b><span>Choose the User-Agent sent to your IPTV provider, per app or per playlist</span></li></ul></div>
+    <div class="horizon now"><div class="hhead"><span class="tag">In progress</span><p>Being built right now.</p></div><div class="rgrid"><div class="rgroup"><h4>Live TV</h4><ul><li><b>Stuck-stream recovery</b><span>Streams that freeze or stall restart on their own, plus Restart stream in the player menu</span></li></ul></div><div class="rgroup"><h4>Updates</h4><ul><li><b>Update alerts</b><span>A clear marker on the home rail as soon as a new version is ready</span></li></ul></div></div></div>
+    <div class="horizon next"><div class="hhead"><span class="tag">Next up</span><p>The next few releases.</p></div><div class="rgrid"><div class="rgroup"><h4>Watching</h4><ul><li><b>Version picker</b><span>Choose 4K or 1080p, or a specific edition, when a title exists more than once</span></li><li><b>Seek thumbnails</b><span>See where you’re jumping to while you scrub</span></li><li><b>Subtitle styling</b><span>Size, colour, background, position and timing</span></li></ul></div><div class="rgroup"><h4>Library</h4><ul><li><b>Filters</b><span>Genre, decade, rating and an A–Z jump bar</span></li><li><b>Poster badges you control</b><span>Scores, 4K, HDR, Dolby Vision, Atmos, subtitles and editions, placed where you like</span></li></ul></div><div class="rgroup"><h4>Live TV</h4><ul><li><b>Channel management</b><span>Rename, renumber and hide channels, and set your own logos</span></li><li><b>Parental controls</b><span>PIN-locked groups and filtering for kids profiles</span></li><li><b>More guide sources</b><span>Several XMLTV guides per playlist, in priority order</span></li></ul></div><div class="rgroup"><h4>Silo</h4><ul><li><b>Smarter streaming</b><span>Seek anywhere and change tracks or quality without restarting</span></li><li><b>Watched sync</b><span>Silo joins two-way sync with MDBList</span></li></ul></div></div></div>
+    <div class="horizon mid"><div class="hhead"><span class="tag">Medium term</span><p>Planned once the next wave lands.</p></div><div class="rgrid"><div class="rgroup"><h4>Players</h4><ul><li><b>Choose your player</b><span>Runic’s own player, an alternative built-in engine for difficult formats, or hand off to external players such as VLC, set separately for live TV and for movies and shows</span></li></ul></div><div class="rgroup"><h4>Servers</h4><ul><li><b>Jellyfin and Emby</b><span>Connect even more of your servers</span></li><li><b>Network folders</b><span>SMB, NFS and WebDAV shares with automatic artwork and details</span></li></ul></div><div class="rgroup"><h4>Library</h4><ul><li><b>Collections and people</b><span>Box sets, cast and crew pages, extras and trailers</span></li><li><b>Your home screen, your way</b><span>Smart lists, custom rows, a spotlight carousel and “because you watched”</span></li></ul></div><div class="rgroup"><h4>Live TV</h4><ul><li><b>Live preview in the guide</b><span>Keep watching while you browse</span></li><li><b>Start over and catch-up seeking</b><span>Jump back to the start of a live programme</span></li><li><b>Portal playlists</b><span>MAC-based portal support</span></li></ul></div><div class="rgroup"><h4>Sync and accounts</h4><ul><li><b>Trakt and Simkl</b><span>More places to keep your history</span></li><li><b>Backup and restore</b><span>Move your whole setup to a new device in seconds</span></li><li><b>Background sync</b><span>History and playlists stay fresh while Runic is closed</span></li></ul></div><div class="rgroup"><h4>Platform</h4><ul><li><b>Voice</b><span>Ask your TV to find and play a title</span></li><li><b>Google TV integration</b><span>Your Continue Watching across the whole home screen</span></li><li><b>Themes and screensaver</b><span>Accent colours, layouts and an artwork screensaver</span></li></ul></div></div></div>
+    <div class="horizon later"><div class="hhead"><span class="tag">Longer term</span><p>On the horizon.</p></div><div class="rgrid"><div class="rgroup"><h4>Watching anywhere</h4><ul><li><b>Downloads</b><span>Take movies and shows with you on your phone</span></li><li><b>Cast and remote</b><span>Send to the TV from your phone, or use your phone as the remote</span></li><li><b>Watch together</b><span>Stay in sync with friends in other rooms or homes</span></li></ul></div><div class="rgroup"><h4>Live TV</h4><ul><li><b>Recording</b><span>Schedule recordings straight from the guide</span></li><li><b>Multiview</b><span>Watch up to four channels at once</span></li><li><b>Video on demand</b><span>Movies and series from your IPTV provider</span></li></ul></div><div class="rgroup"><h4>Beyond video</h4><ul><li><b>Music, audiobooks and photos</b><span>Every library on your servers</span></li><li><b>Bigger and smaller screens</b><span>Tablet and foldable layouts</span></li><li><b>Accessibility</b><span>Screen-reader labels, high contrast and larger text</span></li></ul></div></div></div>
   </div>
 </section>
 
